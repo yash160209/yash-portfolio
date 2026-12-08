@@ -30,23 +30,23 @@ export const projects: Project[] = [
   {
     slug: "cakebloom",
     name: "CakeBloom",
-    category: "Bakery website demo",
+    category: "Bakery storefront demo",
     status: "Demo Ready",
     description:
-      "A bakery website demo designed to showcase cakes and provide a polished online browsing experience.",
+      "A fictional bakery storefront with featured cakes, a photo gallery, and a custom-order form demo.",
     overview:
-      "CakeBloom is a bakery website demo designed to showcase cakes and provide a polished online browsing experience.",
-    technologies: ["Website design", "Responsive layout"],
+      "Built as a frontend demo for a fictional online cake business, CakeBloom brings its cake collection, gallery, and bakery information together in one storefront.",
+    technologies: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     completed: [
-      "Cake-focused visual presentation",
-      "Responsive website layout",
-      "A polished online browsing experience",
+      "Featured cake collection and product categories",
+      "Cake gallery and bakery story sections",
+      "Custom-order form interface (demo only; submissions are not sent)",
     ],
     planned: [],
     challenge:
-      "Balancing a rich, appetite-led visual direction with an interface that remains clear and comfortable to browse on smaller screens.",
+      "Creating a cohesive storefront that presents cake collections and bakery details clearly across screen sizes.",
     nextSteps:
-      "Add the live demo and source-code destinations once they can be verified.",
+      "Connect the demo form to a real order workflow if the project is extended.",
     liveUrl: "https://cakebloom-demo.vercel.app/",
     sourceUrl: "https://github.com/yash160209/cakebloom-demo",
     visual: "cake",
@@ -54,19 +54,23 @@ export const projects: Project[] = [
   {
     slug: "sun-electronics",
     name: "Sun Electronics",
-    category: "Electronics shop website",
+    category: "Electronics business website",
     status: "Demo Ready",
     description:
-      "A modern electronics business website with a clean interface, product presentation, and clear customer contact options.",
+      "A website for a local electronics shop, bringing product discovery, store information, and customer contact into one place.",
     overview:
-      "A modern electronics business website with a clean interface, product presentation, and clear customer contact options.",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase"],
-    completed: [],
+      "Sun Electronics presents a local shop through a product-catalogue interface, practical store details, and direct enquiry options. Its product data is connected to Supabase.",
+    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
+    completed: [
+      "Product-catalogue interface with product search",
+      "Store location, hours, and shop information",
+      "Direct phone, email, and WhatsApp enquiry links",
+    ],
     planned: [],
     challenge:
-      "Designing a clear way to present products while keeping the enquiry experience straightforward.",
+      "Making product discovery and shop enquiries straightforward while keeping essential local business information easy to find.",
     nextSteps:
-      "Continue refining the product presentation and customer enquiry experience as the project evolves.",
+      "The catalogue displays published product data when available; visitors can contact the shop to confirm current products and prices.",
     sourceLabel: "GitHub Repository",
     cardSourceLabel: "GitHub Source",
     previewImage: {
@@ -82,13 +86,13 @@ export const projects: Project[] = [
   {
     slug: "techfair-2027",
     name: "TechFair 2027",
-    category: "Independent festival website",
+    category: "Technical festival website",
     role: "Solo Developer",
     status: "In Progress",
     description:
-      "A college technical-festival website with interactive electronics-themed experiences.",
+      "An independent technical-festival website in development, exploring electronics-themed interactive experiences.",
     overview:
-      "TechFair 2027 is a college technical-festival website with interactive electronics-themed experiences, developed independently as a solo project.",
+      "TechFair 2027 is an independent technical-festival website project. It is still in development, and no public demo is available yet.",
     technologies: [
       "Next.js",
       "TypeScript",
@@ -99,9 +103,9 @@ export const projects: Project[] = [
     completed: [],
     planned: [],
     challenge:
-      "Balancing an engaging technical-festival experience with a clear, approachable way for visitors to explore it.",
+      "Shaping a clear, approachable website concept for a technical festival while its interactive experiences are still being developed.",
     nextSteps:
-      "Continue development and document implemented experiences as they are ready to share.",
+      "Continue development and share a public demo when the project is ready to show.",
     liveUrl: null,
     sourceUrl: null,
     visual: "techfair",

@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Yash Makwana | Developer & Creative Technologist",
+  title: "Yash Makwana | Creative Technologist & Developer",
   description:
-    "Yash Makwana is an EXTC diploma student building modern websites and interactive technology projects.",
+    "Yash Makwana builds digital experiences across software, web development, electronics, and practical technology projects.",
   openGraph: {
-    title: "Yash Makwana | Developer & Creative Technologist",
-    description: "Turning ideas into working digital experiences.",
+    title: "Yash Makwana | Creative Technologist & Developer",
+    description: "Building practical digital experiences across software, web, and technology.",
     type: "website",
   },
 };

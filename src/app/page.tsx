@@ -3,21 +3,53 @@ import { ProjectCard } from "@/components/project-card";
 import { SiteNav } from "@/components/site-nav";
 import { contact, projects } from "@/data/projects";
 
-const skills = [
-  { name: "Next.js", mark: "N" },
-  { name: "TypeScript", mark: "TS" },
-  { name: "Tailwind CSS", mark: "TW" },
-  { name: "React Three Fiber", mark: "R3F" },
-  { name: "Unity / C#", mark: "C#" },
-  { name: "HTML", mark: "</>" },
-  { name: "CSS", mark: "#" },
-  { name: "JavaScript", mark: "JS" },
+const skillGroups = [
+  {
+    title: "Web application development",
+    technologies: ["Next.js", "React", "TypeScript", "JavaScript"],
+    projects: [
+      { name: "CakeBloom", slug: "cakebloom" },
+      { name: "Sun Electronics", slug: "sun-electronics" },
+      { name: "TechFair 2027", slug: "techfair-2027" },
+    ],
+  },
+  {
+    title: "Frontend foundations",
+    technologies: ["HTML", "CSS", "Tailwind CSS"],
+    projects: [
+      { name: "CakeBloom", slug: "cakebloom" },
+      { name: "TechFair 2027", slug: "techfair-2027" },
+    ],
+  },
+  {
+    title: "Data & services",
+    technologies: ["Supabase"],
+    projects: [{ name: "Sun Electronics", slug: "sun-electronics" }],
+  },
 ];
 
-const journey = [
-  ["CURRENT", "Student developer", "I’m an EXTC diploma student with a growing interest in building for the web and exploring interactive technology."],
-  ["PRACTICE", "Learning by building", "I turn ideas into modern websites and tech projects, improving my development skills as I go."],
-  ["GOAL", "Looking ahead", "Build real projects, work with clients, and grow as a professional developer."],
+const milestones = [
+  {
+    label: "PUBLISHED DEMO",
+    title: "CakeBloom",
+    description:
+      "A fictional bakery storefront with featured cakes, a photo gallery, and a custom-order form demo that does not submit data.",
+    slug: "cakebloom",
+  },
+  {
+    label: "LIVE WEBSITE",
+    title: "Sun Electronics",
+    description:
+      "A local electronics shop website bringing its catalogue, store details, and customer contact options together.",
+    slug: "sun-electronics",
+  },
+  {
+    label: "IN DEVELOPMENT",
+    title: "TechFair 2027",
+    description:
+      "An independent technical-festival website concept with electronics-themed interactive experiences. No public demo is available yet.",
+    slug: "techfair-2027",
+  },
 ];
 
 function ArrowUpRight() {
@@ -26,16 +58,16 @@ function ArrowUpRight() {
 
 function ContactOptions() {
   const socialLinks = [
-    { label: "GitHub", href: contact.githubUrl, description: "View my GitHub profile", mark: "GH" },
-    { label: "Instagram", href: contact.instagramUrl, description: "Follow me on Instagram", mark: "IG" },
+    { label: "GitHub", href: contact.githubUrl, description: "Explore my public code", mark: "GH" },
+    { label: "Instagram", href: contact.instagramUrl, description: "Connect on Instagram", mark: "IG" },
   ];
 
   return (
     <div className="contact-options">
-      <a className="button button-primary contact-email" href={`mailto:${contact.email}`}>
+      <a className="button button-primary contact-email" href={`mailto:${contact.email}?subject=Project%20inquiry`}>
         <span className="contact-link-mark" aria-hidden="true">@</span>
         <span className="contact-link-copy">
-          <span>Email</span>
+          <span>Project inquiries</span>
           <span>{contact.email}</span>
         </span>
         <ArrowUpRight />
@@ -72,25 +104,22 @@ export default function Home() {
           <div className="hero-content">
             <div className="eyebrow hero-identity">
               <span className="availability-dot" />
-              YASH MAKWANA <span aria-hidden="true">/</span> DEVELOPER &amp; CREATIVE TECHNOLOGIST
+              YASH MAKWANA <span aria-hidden="true">/</span> CREATIVE TECHNOLOGIST &amp; DEVELOPER
             </div>
             <h1 className="hero-statement">
-              I don&apos;t just imagine it.<br />
-              <span>I build it.</span>
+              Building digital<br />
+              <span>experiences.</span>
             </h1>
             <p className="hero-headline hero-supporting">
-              I turn ideas into interactive experiences, useful websites, and ambitious digital projects — learning, experimenting, and building with every line of code.
-            </p>
-            <p className="hero-intro hero-personal">
-              EXTC diploma student building modern websites and interactive technology projects.
+              I develop software and websites, explore electronics and hardware, and turn practical ideas into useful digital experiences.
             </p>
             <div className="hero-actions">
-              <a className="button button-primary" href="#projects">Explore My Projects <ArrowUpRight /></a>
-              <a className="button button-secondary" href="#contact">Let&apos;s Connect <ArrowUpRight /></a>
+              <a className="button button-primary" href="#projects">View selected work <ArrowUpRight /></a>
+              <a className="button button-secondary" href="#contact">Start a conversation <ArrowUpRight /></a>
             </div>
             <div className="hero-footnote">
               <span className="scroll-mark" aria-hidden="true"><span /></span>
-              <span>IDEAS IN MOTION <i aria-hidden="true">/</i> ALWAYS BUILDING</span>
+              <span>SOFTWARE <i aria-hidden="true">/</i> WEB <i aria-hidden="true">/</i> ELECTRONICS</span>
             </div>
           </div>
           <a className="hero-visual" href="#projects" aria-label="View all projects">
@@ -124,48 +153,48 @@ export default function Home() {
             </span>
             <span className="hero-visual-index" aria-hidden="true">Y / 001</span>
           </a>
-          <div className="hero-bottom-line" aria-hidden="true"><span>CREATIVE DEVELOPMENT</span><span>BASED IN CURIOSITY <i>✳</i></span></div>
+          <div className="hero-bottom-line" aria-hidden="true"><span>CREATIVE TECHNOLOGY</span><span>IDEA → PRACTICAL BUILD <i>✳</i></span></div>
         </section>
 
         <section className="intro-strip" aria-label="Introduction">
           <div className="section-wrap intro-strip-inner">
-            <span>THOUGHTFUL BY DESIGN</span>
+            <span>SOFTWARE MEETS HARDWARE</span>
             <span aria-hidden="true">✳</span>
             <span>BUILT FOR PEOPLE</span>
             <span aria-hidden="true">✳</span>
-            <span>ALWAYS IN PROGRESS</span>
+            <span>MADE TO BE USEFUL</span>
           </div>
         </section>
 
         <section className="section-wrap section-pad about-section" id="about">
           <div className="section-heading">
-            <span className="section-kicker">A LITTLE ABOUT ME</span>
+            <span className="section-kicker">ABOUT</span>
             <span className="section-number">01 / 05</span>
           </div>
           <div className="about-grid">
             <h2>Developer &amp; creative<br /><span>technologist.</span></h2>
             <div className="about-copy">
               <p>
-                I&apos;m Yash Makwana, an EXTC diploma student who builds modern websites and interactive tech projects.
+                I&apos;m Yash Makwana, a creative technologist and developer working across software, web development, and electronics.
               </p>
               <p>
-                I enjoy turning ideas into working digital experiences while continuously improving my development skills.
+                I enjoy solving practical problems by bringing clear interfaces, thoughtful code, and hands-on technology together.
               </p>
-              <a className="text-link" href="#projects">A few things I&apos;ve been making <ArrowUpRight /></a>
+              <a className="text-link" href="#projects">Explore selected projects <ArrowUpRight /></a>
             </div>
           </div>
-          <div className="about-signoff"><span>Currently:</span> turning curiosity into code <i aria-hidden="true">✳</i></div>
+          <div className="about-signoff"><span>Focus:</span> practical software, thoughtful experiences, and technology experiments <i aria-hidden="true">✳</i></div>
         </section>
 
         <section className="section-wrap section-pad projects-section" id="projects">
           <div className="section-heading">
-            <span className="section-kicker">SELECTED WORK</span>
+            <span className="section-kicker">SELECTED PROJECTS</span>
             <span className="section-number">02 / 05</span>
           </div>
           <div className="section-title-row">
             <div>
-              <h2>Projects &amp; <span>experiments.</span></h2>
-              <p className="section-lede">A selection of ideas I&apos;m exploring, building, and learning from.</p>
+              <h2>Designed to be <span>useful.</span></h2>
+              <p className="section-lede">Websites and technology projects, with each project&apos;s status made clear.</p>
             </div>
             <span className="project-count">0{projects.length} <span>PROJECTS</span></span>
           </div>
@@ -174,7 +203,7 @@ export default function Home() {
               <ProjectCard project={project} index={`0${index + 1}`} key={project.slug} />
             ))}
           </div>
-          <p className="visual-note-global"><span aria-hidden="true">✳</span> Project visuals are illustrative placeholders, not screenshots of the working projects.</p>
+          <p className="visual-note-global"><span aria-hidden="true">✳</span> CakeBloom and Sun Electronics use project screenshots; TechFair&apos;s preview is illustrative.</p>
         </section>
 
         <section className="section-wrap section-pad skills-section" id="skills">
@@ -184,36 +213,54 @@ export default function Home() {
           </div>
           <div className="skills-layout">
             <div className="skills-intro">
-              <h2>Tools I work<br /><span>with.</span></h2>
-              <p>A growing toolkit for building modern websites and interactive technology projects.</p>
+              <h2>Technology I<br /><span>work with.</span></h2>
+              <p>Tools connected to the software and website projects shown here.</p>
             </div>
-            <ul className="skills-cards">
-              {skills.map((skill) => (
-                <li className="skill-card" key={skill.name}>
-                  <span className="skill-mark" aria-hidden="true">{skill.mark}</span>
-                  <span>{skill.name}</span>
-                  <span className="skill-card-arrow" aria-hidden="true">↗</span>
-                </li>
+            <div className="skills-groups">
+              {skillGroups.map((group) => (
+                <section className="skill-group" key={group.title}>
+                  <div className="skill-group-heading">
+                    <h3>{group.title}</h3>
+                  </div>
+                  <ul className="skill-list">
+                    {group.technologies.map((technology) => (
+                      <li className="tag" key={technology}>{technology}</li>
+                    ))}
+                  </ul>
+                  <p className="skill-projects">
+                    <span>In projects:</span>
+                    {group.projects.map((project) => (
+                      <Link href={`/projects/${project.slug}`} key={project.slug}>{project.name}</Link>
+                    ))}
+                  </p>
+                </section>
               ))}
-            </ul>
+            </div>
           </div>
         </section>
 
         <section className="section-wrap section-pad journey-section" id="journey">
           <div className="section-heading">
-            <span className="section-kicker">MY JOURNEY</span>
+            <span className="section-kicker">INDEPENDENT PROJECTS</span>
             <span className="section-number">04 / 05</span>
           </div>
           <div className="approach-layout">
             <div className="approach-intro">
-              <h2>Learning by building.<br /><span>Growing with every idea.</span></h2>
-              <p>My journey is about exploring technology, making real things, and steadily growing as a developer.</p>
+              <h2>Experience &amp;<br /><span>milestones.</span></h2>
+              <p>A snapshot of independent work, with published demos and in-progress projects clearly distinguished.</p>
             </div>
             <div className="approach-list">
-              {journey.map(([number, title, description]) => (
-                <article className="approach-step" key={number}>
-                  <span className="approach-number">{number}</span>
-                  <div><h3>{title}</h3><p>{description}</p></div>
+              {milestones.map((milestone, index) => (
+                <article className="approach-step" key={milestone.slug}>
+                  <span className="approach-number">{String(index + 1).padStart(2, "0")}</span>
+                  <div>
+                    <span className="milestone-label">{milestone.label}</span>
+                    <h3>{milestone.title}</h3>
+                    <p>{milestone.description}</p>
+                    <Link className="approach-project-link" href={`/projects/${milestone.slug}`}>
+                      Project details <ArrowUpRight />
+                    </Link>
+                  </div>
                   <span className="approach-arrow" aria-hidden="true">↗</span>
                 </article>
               ))}
@@ -231,8 +278,8 @@ export default function Home() {
             <div className="contact-content">
               <div>
                 <span className="eyebrow"><span className="availability-dot" /> OPEN TO A CONVERSATION</span>
-                <h2>Have an idea?<br /><span>Let&apos;s make it real.</span></h2>
-                <p>Have a project idea or want to collaborate? I&apos;d be glad to connect and explore what we could build together.</p>
+                <h2>Have a project in mind?<br /><span>Let&apos;s talk.</span></h2>
+                <p>For project inquiries, collaboration, or a technical conversation, send me a note and tell me what you have in mind.</p>
               </div>
               <ContactOptions />
             </div>
@@ -242,8 +289,8 @@ export default function Home() {
       <footer className="site-footer">
         <div className="section-wrap footer-inner">
           <Link className="brand footer-brand" href="#home"><span className="brand-mark">y.</span><span>yash<span className="brand-muted">.dev</span></span></Link>
-          <span className="footer-credit">Made with curiosity by Yash Makwana <span aria-hidden="true">✳</span></span>
-          <div className="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#contact">Contact</a></div>
+          <span className="footer-credit">Built with care by Yash Makwana <span aria-hidden="true">✳</span></span>
+          <div className="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#contact">Contact</a></div>
           <span className="copyright">© Yash Makwana</span>
         </div>
       </footer>

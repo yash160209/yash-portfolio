@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!project) return { title: "Project not found" };
 
   return {
-    title: `${project.name} | Yash — Developer`,
+    title: `${project.name} | Yash Makwana — Creative Technologist`,
     description: project.description,
   };
 }
@@ -144,9 +144,9 @@ async function ProjectPageContent({ params }: PageProps) {
       <footer className="site-footer">
         <div className="section-wrap footer-inner">
           <Link className="brand footer-brand" href="/"><span className="brand-mark">y.</span><span>yash<span className="brand-muted">.dev</span></span></Link>
-          <span className="footer-credit">Made with curiosity <span aria-hidden="true">✳</span></span>
-          <div className="footer-links"><Link href="/#about">About</Link><Link href="/#projects">Projects</Link><Link href="/#contact">Contact</Link></div>
-          <span className="copyright">© Yash</span>
+          <span className="footer-credit">Built with care by Yash Makwana <span aria-hidden="true">✳</span></span>
+          <div className="footer-links"><Link href="/#about">About</Link><Link href="/#projects">Projects</Link><Link href="/#journey">Experience</Link><Link href="/#contact">Contact</Link></div>
+          <span className="copyright">© Yash Makwana</span>
         </div>
       </footer>
     </>
