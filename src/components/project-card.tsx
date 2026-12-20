@@ -1,98 +1,121 @@
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
 import type { Project } from "@/data/projects";
 import { ProjectVisual } from "@/components/project-visual";
+import styles from "./project-card.module.css";
 
 export function ProjectCard({ project, index }: { project: Project; index: string }) {
+  const projectHref = `/projects/${project.slug}`;
+  const statusClass =
+    project.status === "In Development" ? styles.statusProgress : styles.statusComplete;
+
   return (
-    <article className="project-card">
+    <article className={styles.projectCard} aria-labelledby={`project-title-${project.slug}`}>
       {project.previewImage ? (
         <Link
-          className="project-visual-link"
-          href={`/projects/${project.slug}`}
-          aria-label={`View ${project.name} project details`}
-          style={{ aspectRatio: `${project.previewImage.width} / ${project.previewImage.height}`, overflow: "hidden" }}
+          className={styles.visualLink}
+          href={projectHref}
+          aria-label={`View ${project.name} website screenshot and project details`}
+          style={{ aspectRatio: `${project.previewImage.width} / ${project.previewImage.height}` }}
         >
           <Image
+            className={styles.previewImage}
             src={project.previewImage.src}
             alt={project.previewImage.alt}
             width={project.previewImage.width}
             height={project.previewImage.height}
-            sizes="(max-width: 620px) 100vw, (max-width: 900px) 48vw, 33vw"
-            style={{ display: "block", width: "100%", height: "100%", objectFit: "cover" }}
+            sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 56px), (max-width: 1400px) 55vw, 48vw"
           />
         </Link>
       ) : project.visual === "cake" ? (
-        <div className="project-visual-link">
+        <div className={styles.visualLink} style={{ aspectRatio: "1.97" }}>
           <ProjectVisual
             visual={project.visual}
             compact
-            previewHref={`/projects/${project.slug}`}
+            previewHref={projectHref}
           />
         </div>
       ) : (
         <Link
-          className="project-visual-link"
-          href={`/projects/${project.slug}`}
-          aria-label={`View ${project.name} project details`}
+          className={styles.visualLink}
+          href={projectHref}
+          aria-label={`View ${project.name} illustrative concept and project details`}
+          style={{ aspectRatio: "1.8" }}
         >
           <ProjectVisual visual={project.visual} compact />
         </Link>
       )}
-      <div className="project-card-body">
-        <div className="project-card-topline">
-          <span className="project-index">{index}</span>
-          <span className={`status status-${project.status === "Demo Ready" ? "ready" : "progress"}`}>
-            <span />{project.status}
-          </span>
-        </div>
-        <span className="project-category">{project.category}</span>
-        <h3>{project.name}</h3>
-        <p>{project.description}</p>
-        {project.role && <p className="project-role">Role <span>{project.role}</span></p>}
-        {project.technologies.length > 0 && (
-          <div className="tag-list project-tags" aria-label="Technologies">
-            {project.technologies.slice(0, 4).map((technology) => (
-              <span className="tag" key={technology}>{technology}</span>
-            ))}
+      <div className={styles.projectBody}>
+        <Link
+          className={styles.projectInfoLink}
+          href={projectHref}
+          aria-label={`Explore ${project.name} project details`}
+        >
+          <div className={styles.cardTopline}>
+            <span className={styles.projectIndex}>{index} / 03</span>
+            <span className={`${styles.status} ${statusClass}`}>
+              <span aria-hidden="true" />
+              {project.status}
+            </span>
           </div>
-        )}
-        <div className="project-card-actions">
-          <Link className="project-action project-action-details" href={`/projects/${project.slug}`}>
-            Details <span aria-hidden="true">↗</span>
+          <span className={styles.projectCategory}>{project.category}</span>
+          <h3 className={styles.projectTitle} id={`project-title-${project.slug}`}>
+            {project.name}
+          </h3>
+          <p className={styles.projectDescription}>{project.description}</p>
+          {project.role && (
+            <p className={styles.projectRole}>
+              Role <span>{project.role}</span>
+            </p>
+          )}
+          {project.completed.length > 0 && (
+            <ul className={styles.projectHighlights} aria-label="Completed project scope">
+              {project.completed.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          )}
+          {project.technologies.length > 0 && (
+            <>
+              <span className={styles.technologyLabel}>
+                {project.status === "In Development" ? "ASSOCIATED TECHNOLOGIES" : "TECHNOLOGIES"}
+              </span>
+              <ul className={styles.technologyList} aria-label="Listed technologies">
+                {project.technologies.map((technology) => (
+                  <li key={technology}>{technology}</li>
+                ))}
+              </ul>
+            </>
+          )}
+        </Link>
+        <div className={styles.projectActions}>
+          <Link className={`${styles.projectAction} ${styles.projectActionPrimary}`} href={projectHref}>
+            Explore Project <span aria-hidden="true">↗</span>
           </Link>
-          {project.liveUrl ? (
+          {project.liveUrl && (
             <a
-              className="project-action project-action-external"
+              className={`${styles.projectAction} ${styles.projectActionSecondary}`}
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              Live Demo <span aria-hidden="true">↗</span>
+              {project.liveActionLabel} <span aria-hidden="true">↗</span>
             </a>
-          ) : project.status === "Demo Ready" ? (
-            <span className="project-action project-action-unavailable" aria-disabled="true">
-              Live Demo unavailable
-            </span>
-          ) : (
-            <span className="project-action project-action-unavailable" aria-disabled="true">
-              In Development
-            </span>
           )}
-          {project.sourceUrl ? (
+          {project.sourceUrl && (
             <a
-              className="project-action project-action-code"
+              className={`${styles.projectAction} ${styles.projectActionSource}`}
               href={project.sourceUrl}
               target="_blank"
               rel="noopener noreferrer"
             >
-              {project.cardSourceLabel ?? project.sourceLabel ?? "View Code"} <span aria-hidden="true">↗</span>
+              {project.sourceLabel ?? "View Code"}
+              <span aria-hidden="true">↗</span>
             </a>
-          ) : project.status === "Demo Ready" ? (
-            <span className="project-action project-action-unavailable" aria-disabled="true">
-              Code unavailable
-            </span>
-          ) : null}
+          )}
+          {project.status === "In Development" && (
+            <span className={styles.availabilityNote}>No public demo yet</span>
+          )}
         </div>
       </div>
     </article>

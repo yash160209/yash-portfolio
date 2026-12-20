@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { ProjectCard } from "@/components/project-card";
+import { RedBullCanViewer } from "@/components/redbull-can-viewer";
 import { SiteNav } from "@/components/site-nav";
 import { contact, projects } from "@/data/projects";
+import styles from "./home.module.css";
 
 const skillGroups = [
   {
@@ -30,18 +32,18 @@ const skillGroups = [
 
 const milestones = [
   {
-    label: "PUBLISHED DEMO",
-    title: "CakeBloom",
-    description:
-      "A fictional bakery storefront with featured cakes, a photo gallery, and a custom-order form demo that does not submit data.",
-    slug: "cakebloom",
-  },
-  {
     label: "LIVE WEBSITE",
     title: "Sun Electronics",
     description:
       "A local electronics shop website bringing its catalogue, store details, and customer contact options together.",
     slug: "sun-electronics",
+  },
+  {
+    label: "PUBLISHED DEMO",
+    title: "CakeBloom",
+    description:
+      "A fictional bakery storefront with featured cakes, a photo gallery, and a custom-order form demo that does not submit data.",
+    slug: "cakebloom",
   },
   {
     label: "IN DEVELOPMENT",
@@ -63,10 +65,13 @@ function ContactOptions() {
   ];
 
   return (
-    <div className="contact-options">
-      <a className="button button-primary contact-email" href={`mailto:${contact.email}?subject=Project%20inquiry`}>
-        <span className="contact-link-mark" aria-hidden="true">@</span>
-        <span className="contact-link-copy">
+    <div className={styles.contactOptions}>
+      <a
+        className={`${styles.contactLink} ${styles.emailLink}`}
+        href={`mailto:${contact.email}?subject=Project%20inquiry`}
+      >
+        <span className={styles.contactMark} aria-hidden="true">@</span>
+        <span className={styles.contactLinkCopy}>
           <span>Project inquiries</span>
           <span>{contact.email}</span>
         </span>
@@ -74,15 +79,15 @@ function ContactOptions() {
       </a>
       {socialLinks.map((link) => (
         <a
-          className="social-link"
+          className={styles.contactLink}
           href={link.href}
           key={link.label}
           aria-label={link.description}
           target="_blank"
           rel="noopener noreferrer"
         >
-          <span className="contact-link-mark" aria-hidden="true">{link.mark}</span>
-          <span className="contact-link-copy">
+          <span className={styles.contactMark} aria-hidden="true">{link.mark}</span>
+          <span className={styles.contactLinkCopy}>
             <span>{link.label}</span>
             <span>{link.description}</span>
           </span>
@@ -95,205 +100,211 @@ function ContactOptions() {
 
 export default function Home() {
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
+    <div className={styles.portfolio}>
+      <a className={styles.skipLink} href="#main">Skip to content</a>
       <SiteNav />
-      <main id="main">
-        <section className="hero section-wrap" id="home">
-          <div className="hero-glow" aria-hidden="true" />
-          <div className="hero-content">
-            <div className="eyebrow hero-identity">
-              <span className="availability-dot" />
-              YASH MAKWANA <span aria-hidden="true">/</span> CREATIVE TECHNOLOGIST &amp; DEVELOPER
-            </div>
-            <h1 className="hero-statement">
-              Building digital<br />
-              <span>experiences.</span>
+      <main className={styles.main} id="main">
+        <section className={styles.hero} id="home">
+          <div className={styles.heroCopy}>
+            <p className={styles.heroEyebrow}>CREATIVE TECHNOLOGIST &amp; DEVELOPER</p>
+            <h1 className={styles.heroTitle}>
+              Yash<br />
+              Makwana<span>.</span>
             </h1>
-            <p className="hero-headline hero-supporting">
+            <p className={styles.heroStatement}>Building digital experiences.</p>
+            <p className={styles.heroSupporting}>
               I develop software and websites, explore electronics and hardware, and turn practical ideas into useful digital experiences.
             </p>
-            <div className="hero-actions">
-              <a className="button button-primary" href="#projects">View selected work <ArrowUpRight /></a>
-              <a className="button button-secondary" href="#contact">Start a conversation <ArrowUpRight /></a>
+            <div className={styles.heroActions}>
+              <a className={styles.primaryAction} href="#projects">
+                View selected work <ArrowUpRight />
+              </a>
+              <a className={styles.secondaryAction} href="#contact">
+                Start a conversation <ArrowUpRight />
+              </a>
             </div>
-            <div className="hero-footnote">
-              <span className="scroll-mark" aria-hidden="true"><span /></span>
-              <span>SOFTWARE <i aria-hidden="true">/</i> WEB <i aria-hidden="true">/</i> ELECTRONICS</span>
+            <div className={styles.heroMeta}>
+              <span>SOFTWARE / WEB / ELECTRONICS</span>
+              <span>CREATIVE TECHNOLOGY</span>
             </div>
           </div>
-          <a className="hero-visual" href="#projects" aria-label="View all projects">
-            <div className="build-blueprint" aria-hidden="true">
-              <span className="blueprint-corner corner-top" />
-              <span className="blueprint-corner corner-bottom" />
-              <div className="blueprint-label"><span>FIELD NOTES</span><span>001 — Y / DEV</span></div>
-              <div className="construction-graphic">
-                <span className="construction-line line-horizontal" />
-                <span className="construction-line line-vertical" />
-                <span className="construction-line line-diagonal" />
-                <span className="construction-node node-left" />
-                <span className="construction-node node-top" />
-                <span className="construction-node node-right" />
-                <span className="construction-node node-bottom" />
-                <span className="construction-bracket bracket-left">&lt;</span>
-                <span className="construction-monogram">y<span>.</span></span>
-                <span className="construction-bracket bracket-right">/&gt;</span>
-              </div>
-              <div className="blueprint-caption"><span>THOUGHT → PROTOTYPE → BUILD</span><span>FIG. 01</span></div>
-              <span className="blueprint-cross cross-one">+</span>
-              <span className="blueprint-cross cross-two">+</span>
-            </div>
-            <span className="currently-building" aria-hidden="true">
-              <span className="current-indicator" />
-              <span className="current-copy">
-                <span className="current-label">CURRENTLY BUILDING</span>
-                <span className="current-project">BUILDING WHAT&apos;S NEXT.</span>
-              </span>
-              <span className="current-arrow">↗</span>
-            </span>
-            <span className="hero-visual-index" aria-hidden="true">Y / 001</span>
-          </a>
-          <div className="hero-bottom-line" aria-hidden="true"><span>CREATIVE TECHNOLOGY</span><span>IDEA → PRACTICAL BUILD <i>✳</i></span></div>
-        </section>
 
-        <section className="intro-strip" aria-label="Introduction">
-          <div className="section-wrap intro-strip-inner">
-            <span>SOFTWARE MEETS HARDWARE</span>
+          <div className={styles.heroVisual} role="group" aria-label="Interactive Red Bull can and field notes">
+            <div className={styles.visualHeader}>
+              <span>FIELD NOTES</span>
+              <span>001 — Y / DEV</span>
+            </div>
+            <RedBullCanViewer />
+            <div className={styles.visualCaption}>
+              <span>THOUGHT → PROTOTYPE → BUILD</span>
+              <span>FIG. 01</span>
+            </div>
+            <p className={styles.currentNote}>
+              <span>Y / 001 · CURRENTLY BUILDING</span>
+              <strong>BUILDING WHAT&apos;S NEXT.</strong>
+            </p>
+          </div>
+
+          <div className={styles.heroBottomLine}>
+            <span>IDEA → PRACTICAL BUILD</span>
             <span aria-hidden="true">✳</span>
-            <span>BUILT FOR PEOPLE</span>
-            <span aria-hidden="true">✳</span>
-            <span>MADE TO BE USEFUL</span>
           </div>
         </section>
 
-        <section className="section-wrap section-pad about-section" id="about">
-          <div className="section-heading">
-            <span className="section-kicker">ABOUT</span>
-            <span className="section-number">01 / 05</span>
+        <section className={styles.introStrip} aria-label="Introduction">
+          <div className={styles.introItem}>SOFTWARE MEETS HARDWARE</div>
+          <div className={styles.introItem}>BUILT FOR PEOPLE</div>
+          <div className={styles.introItem}>MADE TO BE USEFUL</div>
+        </section>
+
+        <section className={styles.section} id="about">
+          <div className={styles.sectionHeading}>
+            <span>ABOUT</span>
+            <span>01 / 05</span>
           </div>
-          <div className="about-grid">
-            <h2>Developer &amp; creative<br /><span>technologist.</span></h2>
-            <div className="about-copy">
+          <div className={styles.aboutGrid}>
+            <h2>Developer &amp; creative technologist.</h2>
+            <div className={styles.aboutCopy}>
               <p>
                 I&apos;m Yash Makwana, a creative technologist and developer working across software, web development, and electronics.
               </p>
               <p>
                 I enjoy solving practical problems by bringing clear interfaces, thoughtful code, and hands-on technology together.
               </p>
-              <a className="text-link" href="#projects">Explore selected projects <ArrowUpRight /></a>
+              <a className={styles.textLink} href="#projects">
+                Explore selected projects <ArrowUpRight />
+              </a>
             </div>
           </div>
-          <div className="about-signoff"><span>Focus:</span> practical software, thoughtful experiences, and technology experiments <i aria-hidden="true">✳</i></div>
+          <p className={styles.aboutSignoff}>
+            <span>Focus:</span> practical software, thoughtful experiences, and technology experiments
+          </p>
         </section>
 
-        <section className="section-wrap section-pad projects-section" id="projects">
-          <div className="section-heading">
-            <span className="section-kicker">SELECTED PROJECTS</span>
-            <span className="section-number">02 / 05</span>
+        <section className={`${styles.section} ${styles.projectsSection}`} id="projects">
+          <div className={styles.sectionHeading}>
+            <span>SELECTED PROJECTS</span>
+            <span>02 / 05</span>
           </div>
-          <div className="section-title-row">
+          <div className={styles.sectionTitleRow}>
             <div>
-              <h2>Designed to be <span>useful.</span></h2>
-              <p className="section-lede">Websites and technology projects, with each project&apos;s status made clear.</p>
+              <h2>Designed to be useful.</h2>
+              <p>Websites and technology projects, with each project&apos;s status made clear.</p>
             </div>
-            <span className="project-count">0{projects.length} <span>PROJECTS</span></span>
+            <span className={styles.projectCount}>
+              0{projects.length}<span>PROJECTS</span>
+            </span>
           </div>
-          <div className="project-grid">
+          <div className={styles.projectGrid}>
             {projects.map((project, index) => (
               <ProjectCard project={project} index={`0${index + 1}`} key={project.slug} />
             ))}
           </div>
-          <p className="visual-note-global"><span aria-hidden="true">✳</span> CakeBloom and Sun Electronics use project screenshots; TechFair&apos;s preview is illustrative.</p>
+          <p className={styles.visualNote}>
+            CakeBloom and Sun Electronics use project screenshots; TechFair&apos;s preview is illustrative.
+          </p>
         </section>
 
-        <section className="section-wrap section-pad skills-section" id="skills">
-          <div className="section-heading">
-            <span className="section-kicker">TOOLS & TECHNOLOGIES</span>
-            <span className="section-number">03 / 05</span>
+        <section className={`${styles.section} ${styles.skillsSection}`} id="skills">
+          <div className={styles.sectionHeading}>
+            <span>TOOLS &amp; TECHNOLOGIES</span>
+            <span>03 / 05</span>
           </div>
-          <div className="skills-layout">
-            <div className="skills-intro">
-              <h2>Technology I<br /><span>work with.</span></h2>
+          <div className={styles.skillsLayout}>
+            <div className={styles.skillsIntro}>
+              <h2>Technology I work with.</h2>
               <p>Tools connected to the software and website projects shown here.</p>
             </div>
-            <div className="skills-groups">
-              {skillGroups.map((group) => (
-                <section className="skill-group" key={group.title}>
-                  <div className="skill-group-heading">
+            <div className={styles.skillGroups}>
+              {skillGroups.map((group, index) => (
+                <section className={styles.skillGroup} key={group.title}>
+                  <span className={styles.skillIndex}>0{index + 1}</span>
+                  <div className={styles.skillGroupContent}>
                     <h3>{group.title}</h3>
+                    <ul className={styles.skillList}>
+                      {group.technologies.map((technology) => (
+                        <li key={technology}>{technology}</li>
+                      ))}
+                    </ul>
+                    <p className={styles.skillProjects}>
+                      <span>In projects:</span>
+                      {group.projects.map((project) => (
+                        <Link href={`/projects/${project.slug}`} key={project.slug}>
+                          {project.name}
+                        </Link>
+                      ))}
+                    </p>
                   </div>
-                  <ul className="skill-list">
-                    {group.technologies.map((technology) => (
-                      <li className="tag" key={technology}>{technology}</li>
-                    ))}
-                  </ul>
-                  <p className="skill-projects">
-                    <span>In projects:</span>
-                    {group.projects.map((project) => (
-                      <Link href={`/projects/${project.slug}`} key={project.slug}>{project.name}</Link>
-                    ))}
-                  </p>
                 </section>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section-wrap section-pad journey-section" id="journey">
-          <div className="section-heading">
-            <span className="section-kicker">INDEPENDENT PROJECTS</span>
-            <span className="section-number">04 / 05</span>
+        <section className={`${styles.section} ${styles.journeySection}`} id="journey">
+          <div className={styles.sectionHeading}>
+            <span>INDEPENDENT PROJECTS</span>
+            <span>04 / 05</span>
           </div>
-          <div className="approach-layout">
-            <div className="approach-intro">
-              <h2>Experience &amp;<br /><span>milestones.</span></h2>
+          <div className={styles.journeyLayout}>
+            <div className={styles.journeyIntro}>
+              <h2>Experience &amp; milestones.</h2>
               <p>A snapshot of independent work, with published demos and in-progress projects clearly distinguished.</p>
             </div>
-            <div className="approach-list">
+            <div className={styles.timeline}>
               {milestones.map((milestone, index) => (
-                <article className="approach-step" key={milestone.slug}>
-                  <span className="approach-number">{String(index + 1).padStart(2, "0")}</span>
-                  <div>
-                    <span className="milestone-label">{milestone.label}</span>
+                <article className={styles.timelineEntry} key={milestone.slug}>
+                  <span className={styles.timelineNumber}>{String(index + 1).padStart(2, "0")}</span>
+                  <span className={styles.milestoneLabel}>{milestone.label}</span>
+                  <div className={styles.milestoneContent}>
                     <h3>{milestone.title}</h3>
                     <p>{milestone.description}</p>
-                    <Link className="approach-project-link" href={`/projects/${milestone.slug}`}>
+                    <Link href={`/projects/${milestone.slug}`}>
                       Project details <ArrowUpRight />
                     </Link>
                   </div>
-                  <span className="approach-arrow" aria-hidden="true">↗</span>
                 </article>
               ))}
             </div>
           </div>
         </section>
 
-        <section className="section-wrap section-pad contact-section" id="contact">
-          <div className="contact-panel">
-            <div className="contact-orbit" aria-hidden="true" />
-            <div className="section-heading">
-              <span className="section-kicker">CONTACT &amp; COLLABORATION</span>
-              <span className="section-number">05 / 05</span>
+        <section className={`${styles.section} ${styles.contactSection}`} id="contact">
+          <div className={styles.sectionHeading}>
+            <span>CONTACT &amp; COLLABORATION</span>
+            <span>05 / 05</span>
+          </div>
+          <div className={styles.contactLayout}>
+            <div className={styles.contactIntro}>
+              <p className={styles.contactEyebrow}>OPEN TO A CONVERSATION</p>
+              <h2>Have a project in mind? <span>Let&apos;s talk.</span></h2>
+              <p>
+                For project inquiries, collaboration, or a technical conversation, send me a note and tell me what you have in mind.
+              </p>
             </div>
-            <div className="contact-content">
-              <div>
-                <span className="eyebrow"><span className="availability-dot" /> OPEN TO A CONVERSATION</span>
-                <h2>Have a project in mind?<br /><span>Let&apos;s talk.</span></h2>
-                <p>For project inquiries, collaboration, or a technical conversation, send me a note and tell me what you have in mind.</p>
-              </div>
-              <ContactOptions />
-            </div>
+            <ContactOptions />
           </div>
         </section>
       </main>
-      <footer className="site-footer">
-        <div className="section-wrap footer-inner">
-          <Link className="brand footer-brand" href="#home"><span className="brand-mark">y.</span><span>yash<span className="brand-muted">.dev</span></span></Link>
-          <span className="footer-credit">Built with care by Yash Makwana <span aria-hidden="true">✳</span></span>
-          <div className="footer-links"><a href="#about">About</a><a href="#projects">Projects</a><a href="#journey">Experience</a><a href="#contact">Contact</a></div>
-          <span className="copyright">© Yash Makwana</span>
+
+      <footer className={styles.footer}>
+        <div className={styles.footerInner}>
+          <Link className={styles.footerBrand} href="#home">
+            <span className={styles.footerMark}>y.</span>
+            <span>yash<span className={styles.footerMuted}>.dev</span></span>
+          </Link>
+          <span className={styles.footerCredit}>
+            Built with care by Yash Makwana <span aria-hidden="true">✳</span>
+          </span>
+          <nav className={styles.footerLinks} aria-label="Footer navigation">
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#journey">Experience</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <span className={styles.copyright}>© Yash Makwana</span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

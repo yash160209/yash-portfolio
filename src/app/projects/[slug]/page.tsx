@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { SiteNav } from "@/components/site-nav";
 import { ProjectVisual } from "@/components/project-visual";
 import { projects } from "@/data/projects";
+import styles from "./project-detail.module.css";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -30,7 +32,7 @@ export default function ProjectPage({ params }: PageProps) {
   return (
     <Suspense
       fallback={
-        <main className="project-detail section-wrap" aria-busy="true">
+        <main className={styles.loading} aria-busy="true">
           <p>Loading project…</p>
         </main>
       }
@@ -46,109 +48,203 @@ async function ProjectPageContent({ params }: PageProps) {
 
   if (!project) notFound();
 
+  const projectIndex = projects.indexOf(project);
+  const projectCount = projects.length;
+  const previousProject = projects[(projectIndex - 1 + projectCount) % projectCount]!;
+  const nextProject = projects[(projectIndex + 1) % projectCount]!;
   const hasFeatures = project.completed.length > 0 || project.planned.length > 0;
 
   return (
-    <>
-      <a className="skip-link" href="#main">Skip to content</a>
+    <div className={styles.page} data-project={project.slug}>
+      <a className={styles.skipLink} href="#main">Skip to content</a>
       <SiteNav />
-      <main className="project-detail section-wrap" id="main">
-        <div className="detail-breadcrumb">
-          <Link href="/#projects">Projects</Link><span aria-hidden="true">/</span><span>{project.name}</span>
-        </div>
-        <section className="detail-hero">
-          <div className="detail-hero-copy">
-            <span className={`status status-${project.status === "Demo Ready" ? "ready" : "progress"}`}>
-              <span />{project.status}
+      <main className={styles.main} id="main" tabIndex={-1}>
+        <div className={styles.contentWidth}>
+          <div className={styles.breadcrumbRow}>
+            <nav className={styles.breadcrumb} aria-label="Breadcrumb">
+              <Link href="/#projects">All projects</Link>
+              <span aria-hidden="true">/</span>
+              <span aria-current="page">{project.name}</span>
+            </nav>
+            <span className={styles.projectIndex} aria-label={`Project ${projectIndex + 1} of ${projectCount}`}>
+              <span>{String(projectIndex + 1).padStart(2, "0")}</span>
+              <span> / {String(projectCount).padStart(2, "0")}</span>
             </span>
-            <span className="project-category">{project.category}</span>
-            <h1>{project.name}</h1>
-            {project.role && <span className="detail-role">Role <strong>{project.role}</strong></span>}
-            <p>{project.description}</p>
-            <div className="detail-actions">
-              {project.liveUrl && (
-                <a className="button button-primary" href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Visit live project <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {project.sourceUrl && (
-                <a className="button button-secondary" href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
-                  {project.sourceLabel ?? "View source code"} <span aria-hidden="true">↗</span>
-                </a>
-              )}
-              {!project.liveUrl && !project.sourceUrl && (
-                <span className="detail-links-note">Demo and code links are unavailable until verified.</span>
-              )}
-            </div>
           </div>
-          <span className="detail-index" aria-hidden="true">PROJECT / {String(projects.indexOf(project) + 1).padStart(2, "0")}</span>
-        </section>
 
-        <div className="detail-visual-wrap">
-          <ProjectVisual visual={project.visual} />
-          {project.visual !== "cake" && (
-            <p className="visual-note-global"><span aria-hidden="true">✳</span> Illustrative placeholder — not a screenshot of the working project.</p>
-          )}
-        </div>
-
-        <div className="detail-content">
-          <section className="detail-section detail-overview">
-            <span className="section-kicker">THE PROJECT</span>
-            <div><h2>Overview</h2><p>{project.overview}</p></div>
-          </section>
-
-          {hasFeatures && (
-            <section className="detail-section">
-              <span className="section-kicker">SCOPE & STATUS</span>
-              <div className="detail-feature-columns">
-                {project.completed.length > 0 && (
-                  <div className="detail-feature-block">
-                    <h2>{project.status === "Demo Ready" ? "Showcase" : "Work to date"}</h2>
-                    <ul>
-                      {project.completed.map((feature) => <li key={feature}><span aria-hidden="true">✳</span>{feature}</li>)}
-                    </ul>
-                  </div>
+          <header className={styles.hero}>
+            <div className={styles.heroCopy}>
+              <div className={styles.statusRow}>
+                <span className={styles.status}>
+                  <span className={styles.statusMark} aria-hidden="true" />
+                  {project.status}
+                </span>
+                <span className={styles.category}>{project.category}</span>
+              </div>
+              <h1 className={styles.title}>{project.name}</h1>
+              {project.role && (
+                <p className={styles.role}>
+                  Role <strong>{project.role}</strong>
+                </p>
+              )}
+              <p className={styles.description}>{project.description}</p>
+              <div className={styles.actions}>
+                {project.liveUrl && (
+                  <a className={styles.primaryAction} href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                    {project.liveActionLabel ?? "Open project"} <span aria-hidden="true">↗</span>
+                  </a>
                 )}
-                {project.planned.length > 0 && (
-                  <div className="detail-feature-block planned-block">
-                    <h2>{project.status === "Demo Ready" ? "Future considerations" : "In development / associated scope"}</h2>
-                    <ul>
-                      {project.planned.map((feature) => <li key={feature}><span aria-hidden="true">↗</span>{feature}</li>)}
-                    </ul>
-                  </div>
+                {project.sourceUrl && (
+                  <a className={styles.secondaryAction} href={project.sourceUrl} target="_blank" rel="noopener noreferrer">
+                    {project.sourceLabel ?? "View Code"} <span aria-hidden="true">↗</span>
+                  </a>
+                )}
+                {!project.liveUrl && !project.sourceUrl && (
+                  <p className={styles.linksNote}>No public demo or source repository is available yet.</p>
                 )}
               </div>
+            </div>
+            <span className={styles.heroMark} aria-hidden="true">
+              <span>{project.visual === "cake" ? "CB" : project.visual === "sun" ? "SE" : "TF"}</span>
+              <span>{String(projectIndex + 1).padStart(2, "0")}—{String(projectCount).padStart(2, "0")}</span>
+            </span>
+          </header>
+
+          <figure className={styles.showcase} data-visual={project.visual}>
+            <div className={styles.showcaseMedia}>
+              {project.previewImage ? (
+                <Image
+                  className={styles.showcaseImage}
+                  src={project.previewImage.src}
+                  alt={project.previewImage.alt}
+                  width={project.previewImage.width}
+                  height={project.previewImage.height}
+                  sizes="(max-width: 700px) 100vw, (max-width: 1360px) 92vw, 1280px"
+                  loading="eager"
+                  fetchPriority="high"
+                />
+              ) : (
+                <ProjectVisual visual={project.visual} />
+              )}
+            </div>
+            {project.previewImage && (
+              <figcaption className={styles.showcaseCaption}>
+                <span>PROJECT IMAGE</span>
+                <span>{project.name} · Existing website screenshot</span>
+              </figcaption>
+            )}
+            {project.visual === "cake" && (
+              <figcaption className={styles.showcaseCaption}>
+                <span>SCREENSHOT GALLERY</span>
+                <span>Six existing views · browse with controls, arrow keys, or swipe</span>
+              </figcaption>
+            )}
+            {project.visual === "techfair" && (
+              <figcaption className={styles.showcaseCaption}>
+                <span>CONCEPT VISUAL</span>
+                <span>Existing illustrative preview</span>
+              </figcaption>
+            )}
+          </figure>
+
+          <div className={styles.detailContent}>
+            <section className={styles.contentSection} aria-labelledby="project-overview">
+              <span className={styles.sectionLabel}>01 / THE PROJECT</span>
+              <div className={styles.sectionBody}>
+                <h2 id="project-overview">Overview</h2>
+                <p>{project.overview}</p>
+              </div>
             </section>
-          )}
 
-          <section className="detail-section">
-            <span className="section-kicker">THE TOOLKIT</span>
-            <div><h2>Technologies</h2><div className="tag-list detail-tags">{project.technologies.map((technology) => <span className="tag" key={technology}>{technology}</span>)}</div></div>
-          </section>
+            {hasFeatures && (
+              <section className={styles.contentSection} aria-label="Project scope and status">
+                <span className={styles.sectionLabel}>02 / SCOPE &amp; STATUS</span>
+                <div className={styles.featureColumns}>
+                  {project.completed.length > 0 && (
+                    <div className={styles.featureBlock}>
+                      <h2>{project.status === "In Development" ? "Work to date" : "Showcase"}</h2>
+                      <ul>
+                        {project.completed.map((feature) => (
+                          <li key={feature}>
+                            <span className={styles.listMark} aria-hidden="true">✳</span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {project.planned.length > 0 && (
+                    <div className={`${styles.featureBlock} ${styles.plannedBlock}`}>
+                      <h2>{project.status === "In Development" ? "In development / associated scope" : "Future considerations"}</h2>
+                      <ul>
+                        {project.planned.map((feature) => (
+                          <li key={feature}>
+                            <span className={styles.listMark} aria-hidden="true">↗</span>
+                            {feature}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+              </section>
+            )}
 
-          <section className="detail-section detail-feature-columns">
-            <div className="detail-feature-block">
-              <span className="section-kicker">A THOUGHTFUL CHALLENGE</span>
-              <h2>What I&apos;m solving</h2>
-              <p>{project.challenge}</p>
-            </div>
-            <div className="detail-feature-block planned-block">
-              <span className="section-kicker">LOOKING AHEAD</span>
-              <h2>Next steps</h2>
-              <p>{project.nextSteps}</p>
-            </div>
-          </section>
+            <section className={styles.contentSection} aria-labelledby="project-technologies">
+              <span className={styles.sectionLabel}>03 / THE TOOLKIT</span>
+              <div className={styles.sectionBody}>
+                <h2 id="project-technologies">
+                  {project.status === "In Development" ? "Associated technologies" : "Technologies"}
+                </h2>
+                <ul className={styles.technologyList}>
+                  {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+                </ul>
+              </div>
+            </section>
+
+            <section className={`${styles.contentSection} ${styles.contextSection}`}>
+              <div className={styles.contextBlock}>
+                <span className={styles.sectionLabel}>04 / A THOUGHTFUL CHALLENGE</span>
+                <h2>What I&apos;m solving</h2>
+                <p>{project.challenge}</p>
+              </div>
+              <div className={`${styles.contextBlock} ${styles.nextSteps}`}>
+                <span className={styles.sectionLabel}>05 / LOOKING AHEAD</span>
+                <h2>Next steps</h2>
+                <p>{project.nextSteps}</p>
+              </div>
+            </section>
+          </div>
+
+          <nav className={styles.projectNavigation} aria-label="Project navigation">
+            <Link className={styles.allProjects} href="/#projects">
+              <span>Back to all projects</span><span aria-hidden="true">↗</span>
+            </Link>
+            <Link className={styles.previousProject} href={`/projects/${previousProject.slug}`}>
+              <span>Previous project</span><strong>{previousProject.name}</strong>
+            </Link>
+            <Link className={styles.nextProject} href={`/projects/${nextProject.slug}`}>
+              <span>Next project</span><strong>{nextProject.name}</strong>
+            </Link>
+          </nav>
         </div>
-        <div className="detail-back"><Link className="text-link" href="/#projects">← Back to all projects</Link></div>
       </main>
-      <footer className="site-footer">
-        <div className="section-wrap footer-inner">
-          <Link className="brand footer-brand" href="/"><span className="brand-mark">y.</span><span>yash<span className="brand-muted">.dev</span></span></Link>
-          <span className="footer-credit">Built with care by Yash Makwana <span aria-hidden="true">✳</span></span>
-          <div className="footer-links"><Link href="/#about">About</Link><Link href="/#projects">Projects</Link><Link href="/#journey">Experience</Link><Link href="/#contact">Contact</Link></div>
-          <span className="copyright">© Yash Makwana</span>
+      <footer className={styles.footer}>
+        <div className={`${styles.contentWidth} ${styles.footerInner}`}>
+          <Link className={styles.footerBrand} href="/" aria-label="Yash Developer home">
+            <span className={styles.footerMark} aria-hidden="true">y.</span>
+            <span>yash<span className={styles.footerMuted}>.dev</span></span>
+          </Link>
+          <span className={styles.footerCredit}>Built with care by Yash Makwana <span aria-hidden="true">✳</span></span>
+          <nav className={styles.footerLinks} aria-label="Footer navigation">
+            <Link href="/#about">About</Link>
+            <Link href="/#projects">Projects</Link>
+            <Link href="/#journey">Experience</Link>
+            <Link href="/#contact">Contact</Link>
+          </nav>
+          <span className={styles.copyright}>© Yash Makwana</span>
         </div>
       </footer>
-    </>
+    </div>
   );
 }

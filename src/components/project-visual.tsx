@@ -36,7 +36,7 @@ export function ProjectVisual({ visual, compact = false, previewHref }: Props) {
   return (
     <div
       className={className}
-      aria-label={`${visual === "techfair" ? "TechFair" : "Sun Electronics"} visual placeholder`}
+      aria-label={`${visual === "techfair" ? "TechFair 2027" : "Sun Electronics"} illustrative concept artwork, not a project screenshot`}
       role="img"
     >
       <div className="visual-window">

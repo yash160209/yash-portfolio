@@ -12,33 +12,33 @@ type Props = {
 const screenshots = [
   {
     src: "/images/cakebloom-home.png",
-    alt: "CakeBloom featured cake collection",
-    label: "Featured cakes",
-  },
-  {
-    src: "/images/cakebloom-3.png.png",
-    alt: "CakeBloom homepage hero with a chocolate cake",
+    alt: "CakeBloom homepage with a featured cake hero and custom-order call to action",
     label: "Homepage",
   },
   {
+    src: "/images/cakebloom-3.png.png",
+    alt: "CakeBloom page displaying a gallery of cake photographs",
+    label: "Cake gallery",
+  },
+  {
     src: "/images/cakebloom-4.png.png",
-    alt: "CakeBloom story section",
-    label: "Our story",
+    alt: "CakeBloom custom-order page with a form for cake requests",
+    label: "Custom-order form",
   },
   {
     src: "/images/cakebloom-2.png.png",
-    alt: "CakeBloom gallery of cake photos",
-    label: "Gallery",
+    alt: "CakeBloom collection page with cake product cards",
+    label: "Cake collection",
   },
   {
     src: "/images/cakebloom-5.png.png",
-    alt: "CakeBloom custom cake enquiry form",
-    label: "Custom cake enquiry",
+    alt: "CakeBloom bakery story section with an unavailable image placeholder in the captured page",
+    label: "Bakery story",
   },
   {
     src: "/images/cakebloom-6.png.png",
-    alt: "CakeBloom contact details and contact options",
-    label: "Contact",
+    alt: "CakeBloom contact page with bakery contact details and options",
+    label: "Contact details",
   },
 ];
 
@@ -98,9 +98,11 @@ export function CakeBloomCarousel({ compact, previewHref }: Props) {
         src={screenshot.src}
         alt={screenshot.alt}
         fill
+        loading={!compact && index === 0 ? "eager" : "lazy"}
+        fetchPriority={!compact && index === 0 ? "high" : "auto"}
         sizes={
           compact
-            ? "(max-width: 620px) 100vw, (max-width: 900px) 48vw, 33vw"
+            ? "(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) 48vw, 38vw"
             : "(max-width: 760px) 100vw, 90vw"
         }
         onError={() => {
@@ -171,7 +173,7 @@ export function CakeBloomCarousel({ compact, previewHref }: Props) {
                 aria-label={`${index + 1} of ${screenshots.length}: ${item.label}`}
                 aria-hidden={!isActive}
               >
-                {previewHref && !failedImages.includes(index) ? (
+                {previewHref && visitedSlides.includes(index) && !failedImages.includes(index) ? (
                   <Link
                     className="cakebloom-carousel-image-link"
                     href={previewHref}

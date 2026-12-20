@@ -1,0 +1,469 @@
+.projectCard {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid rgba(146, 149, 165, 0.2);
+  background: rgba(23, 19, 41, 0.3);
+  color: var(--color-text-primary);
+  transition:
+    transform 280ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    border-color 220ms ease,
+    box-shadow 280ms ease;
+}
+
+.projectCard:hover,
+.projectCard:focus-within {
+  border-color: rgba(0, 229, 255, 0.5);
+}
+
+.projectCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.2);
+}
+
+.visualLink {
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  display: block;
+  overflow: hidden;
+  background: var(--palette-midnight-indigo);
+  color: inherit;
+  text-decoration: none;
+}
+
+.visualLink:focus-visible {
+  outline: 2px solid var(--palette-electric-cyan);
+  outline-offset: -4px;
+}
+
+.previewImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.projectCard:hover .previewImage {
+  transform: scale(1.02);
+}
+
+.projectCard .visualLink :global(.project-visual.is-compact) {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.projectCard:hover .visualLink :global(.project-visual.is-compact:not(.cakebloom-carousel)) {
+  transform: scale(1.015);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel.is-compact) {
+  aspect-ratio: 1.97;
+  padding: 0;
+  background: var(--palette-midnight-indigo);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-frame) {
+  transform: none;
+  box-shadow: none;
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-image) {
+  object-fit: contain;
+  object-position: center;
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel:hover .cakebloom-carousel-frame) {
+  box-shadow: none;
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-slide.is-active .cakebloom-carousel-image-motion) {
+  animation: none;
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-arrow) {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 0;
+  background: var(--palette-electric-cyan);
+  box-shadow: none;
+  color: var(--palette-obsidian-black);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-arrow:hover) {
+  background: var(--palette-ice-white);
+  color: var(--palette-obsidian-black);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-arrow:focus-visible),
+.projectCard .visualLink :global(.cakebloom-carousel-dot:focus-visible),
+.projectCard .visualLink :global(.cakebloom-carousel:focus-visible) {
+  outline-color: var(--palette-electric-cyan);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-dots) {
+  border-color: rgba(8, 9, 13, 0.35);
+  border-radius: 0;
+  background: rgba(8, 9, 13, 0.88);
+}
+
+.projectCard .visualLink :global(.cakebloom-carousel-dot[aria-pressed="true"]) {
+  background: var(--palette-electric-cyan);
+}
+
+.projectCard .visualLink :global(.visual-techfair) {
+  background: var(--palette-midnight-indigo);
+}
+
+.projectCard .visualLink :global(.visual-window-bar) {
+  display: none;
+}
+
+.projectCard .visualLink :global(.visual-brand),
+.projectCard .visualLink :global(.visual-footer span:last-child) {
+  color: var(--palette-electric-cyan);
+}
+
+.projectCard .visualLink :global(.visual-window) {
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.projectCard .visualLink :global(.circuit-ring) {
+  border-color: var(--palette-electric-cyan);
+  box-shadow: none;
+}
+
+.projectCard .visualLink :global(.circuit-core) {
+  border-color: var(--palette-electric-cyan);
+  background: var(--palette-midnight-indigo);
+  box-shadow: none;
+}
+
+.projectCard .visualLink :global(.circuit-node) {
+  border-color: var(--palette-electric-cyan);
+  background: var(--palette-electric-cyan);
+  box-shadow: none;
+}
+
+.projectBody {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.projectInfoLink {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  position: static;
+  padding: 24px clamp(18px, 2.2vw, 29px) 18px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.projectInfoLink::after {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  content: "";
+}
+
+.projectInfoLink:focus-visible {
+  outline: none;
+}
+
+.projectInfoLink:focus-visible::after {
+  outline: 2px solid var(--palette-electric-cyan);
+  outline-offset: -4px;
+}
+
+.cardTopline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-rule);
+}
+
+.projectIndex {
+  color: var(--palette-muted-silver);
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 11px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.status > span {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  border: 1px solid var(--palette-electric-cyan);
+  background: var(--palette-electric-cyan);
+}
+
+.statusProgress > span {
+  background: transparent;
+}
+
+.projectCategory {
+  margin-top: 17px;
+  color: var(--palette-muted-silver);
+  font-size: 12px;
+  letter-spacing: 0.025em;
+}
+
+.projectTitle {
+  margin: 5px 0 10px;
+  font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-size: clamp(30px, 3.2vw, 43px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+  transition: color 180ms ease;
+}
+
+.projectInfoLink:hover .projectTitle {
+  color: var(--palette-electric-cyan);
+}
+
+.projectDescription,
+.projectRole {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.projectRole {
+  margin-top: 10px;
+  color: var(--palette-muted-silver);
+}
+
+.projectRole span {
+  margin-left: 5px;
+  color: var(--color-text-primary);
+}
+
+.projectHighlights {
+  display: grid;
+  gap: 6px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.projectHighlights li {
+  position: relative;
+  padding-left: 13px;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.projectHighlights li::before {
+  position: absolute;
+  top: 0.63em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--palette-electric-cyan);
+  content: "";
+}
+
+.technologyLabel {
+  margin-top: 16px;
+  color: var(--palette-muted-silver);
+  font-size: 9px;
+  letter-spacing: 0.11em;
+}
+
+.technologyList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  color: var(--palette-muted-silver);
+  list-style: none;
+}
+
+.technologyList li {
+  padding: 4px 7px;
+  border: 1px solid rgba(146, 149, 165, 0.23);
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+.projectActions {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: auto;
+  padding: 16px clamp(18px, 2.2vw, 29px) 22px;
+  border-top: 1px solid var(--color-rule);
+  pointer-events: none;
+}
+
+.projectAction {
+  position: relative;
+  min-height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: var(--color-text-primary);
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  pointer-events: auto;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.projectActionPrimary {
+  padding: 0 12px;
+  background: var(--palette-electric-cyan);
+  color: var(--palette-obsidian-black);
+}
+
+.projectActionPrimary:hover {
+  background: var(--palette-ice-white);
+}
+
+.projectActionSecondary,
+.projectActionSource {
+  text-decoration: underline;
+  text-decoration-color: var(--palette-electric-cyan);
+  text-underline-offset: 4px;
+}
+
+.projectActionSecondary:hover,
+.projectActionSource:hover {
+  color: var(--palette-electric-cyan);
+}
+
+.projectAction:focus-visible {
+  outline: 2px solid var(--palette-electric-cyan);
+  outline-offset: 4px;
+}
+
+.availabilityNote {
+  color: var(--palette-muted-silver);
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .projectInfoLink {
+    padding: 18px 16px 16px;
+  }
+
+  .projectCategory {
+    margin-top: 15px;
+  }
+
+  .projectTitle {
+    font-size: 34px;
+  }
+
+  .projectActions {
+    gap: 10px 15px;
+    padding: 14px 16px 18px;
+  }
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact) {
+  padding: 8px;
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .visual-window) {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .visual-content) {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 10px 6px;
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .visual-showcase) {
+  min-height: 0;
+  flex: 1;
+  margin-top: 4px;
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .visual-copy p) {
+  margin: 4px 0;
+  font-size: clamp(18px, 2.1vw, 28px);
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .visual-art) {
+  height: 100%;
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .ring-one) {
+  width: clamp(64px, 6vw, 84px);
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .ring-two) {
+  width: clamp(46px, 4.5vw, 64px);
+}
+
+.projectCard .visualLink :global(.visual-techfair.is-compact .circuit-core) {
+  width: clamp(25px, 2.5vw, 32px);
+  height: clamp(25px, 2.5vw, 32px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .projectCard,
+  .previewImage,
+  .projectCard .visualLink :global(.project-visual.is-compact),
+  .projectTitle,
+  .projectAction {
+    transition: none;
+  }
+
+  .projectCard:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .projectCard:hover .previewImage,
+  .projectCard:hover .visualLink :global(.project-visual.is-compact:not(.cakebloom-carousel)) {
+    transform: none;
+  }
+
+  .projectCard .visualLink :global(.cakebloom-carousel-track),
+  .projectCard .visualLink :global(.cakebloom-carousel-arrow),
+  .projectCard .visualLink :global(.cakebloom-carousel-dot) {
+    animation: none;
+    transition: none;
+  }
+}

@@ -1,20 +1,35 @@
 @import "tailwindcss";
 
 :root {
-  --background: #08090d;
-  --surface: #10121a;
-  --surface-raised: #151722;
-  --foreground: #e8edf5;
-  --muted: #a1aabc;
-  --subtle: #657084;
-  --line: rgba(232, 237, 245, 0.105);
-  --cyan: #168bff;
-  --green: #ff7a1a;
-  --orange: #ff7a1a;
-  --red: #ff304f;
-  --ice: #e8edf5;
-  --font-body: "Segoe UI", "Avenir Next", Arial, sans-serif;
-  --font-display: "Bahnschrift", "Arial Narrow", "Franklin Gothic Medium", sans-serif;
+  --palette-obsidian-black: #08090d;
+  --palette-midnight-indigo: #171329;
+  --palette-electric-cyan: #00e5ff;
+  --palette-ice-white: #f1f3f8;
+  --palette-muted-silver: #9295a5;
+
+  --color-page-background: var(--palette-obsidian-black);
+  --color-surface: var(--palette-midnight-indigo);
+  --color-text-primary: var(--palette-ice-white);
+  --color-text-muted: var(--palette-muted-silver);
+  --color-rule: rgba(241, 243, 248, 0.14);
+  --color-accent: var(--palette-electric-cyan);
+  --color-accent-contrast: var(--palette-obsidian-black);
+  --color-action: var(--palette-electric-cyan);
+
+  --background: var(--palette-obsidian-black);
+  --surface: var(--palette-midnight-indigo);
+  --surface-raised: var(--palette-midnight-indigo);
+  --foreground: var(--palette-ice-white);
+  --muted: var(--palette-muted-silver);
+  --subtle: rgba(146, 149, 165, 0.72);
+  --line: rgba(241, 243, 248, 0.14);
+  --cyan: var(--palette-electric-cyan);
+  --green: var(--palette-electric-cyan);
+  --orange: var(--palette-electric-cyan);
+  --red: var(--palette-electric-cyan);
+  --ice: var(--palette-ice-white);
+  --font-body: "Aptos", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", Georgia, serif;
 }
 
 @theme inline {
@@ -35,9 +50,7 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse at 50% -38rem, rgba(65, 149, 131, 0.105), transparent 66rem),
-    var(--background);
+  background: var(--palette-obsidian-black);
   color: var(--foreground);
   font-family: var(--font-body);
   font-size: 15px;

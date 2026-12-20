@@ -1,4 +1,4 @@
-export type ProjectStatus = "Demo Ready" | "In Progress";
+export type ProjectStatus = "Published Demo" | "Live Website" | "In Development";
 
 export type Project = {
   slug: string;
@@ -14,7 +14,7 @@ export type Project = {
   challenge: string;
   nextSteps: string;
   sourceLabel?: string;
-  cardSourceLabel?: string;
+  liveActionLabel?: string;
   previewImage?: {
     src: string;
     alt: string;
@@ -28,10 +28,42 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "sun-electronics",
+    name: "Sun Electronics",
+    category: "Electronics business website",
+    status: "Live Website",
+    description:
+      "A website for a local electronics shop, bringing product discovery, store information, and customer contact into one place.",
+    overview:
+      "Sun Electronics presents a local shop through a product-catalogue interface, practical store details, and direct enquiry options. Its product data is connected to Supabase.",
+    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
+    completed: [
+      "Product-catalogue interface with product search",
+      "Store location, hours, and shop information",
+      "Direct phone, email, and WhatsApp enquiry links",
+    ],
+    planned: [],
+    challenge:
+      "Making product discovery and shop enquiries straightforward while keeping essential local business information easy to find.",
+    nextSteps:
+      "The catalogue displays published product data when available; visitors can contact the shop to confirm current products and prices.",
+    sourceLabel: "GitHub Source",
+    previewImage: {
+      src: "/projects/sun-electronics-preview.png",
+      alt: "Sun Electronics homepage showing the electronics shop's product-focused design and contact options",
+      width: 1917,
+      height: 918,
+    },
+    liveUrl: "https://sun-electronics.vercel.app/",
+    liveActionLabel: "Visit Website",
+    sourceUrl: "https://github.com/yash160209/sun-electronics",
+    visual: "sun",
+  },
+  {
     slug: "cakebloom",
     name: "CakeBloom",
     category: "Bakery storefront demo",
-    status: "Demo Ready",
+    status: "Published Demo",
     description:
       "A fictional bakery storefront with featured cakes, a photo gallery, and a custom-order form demo.",
     overview:
@@ -48,47 +80,16 @@ export const projects: Project[] = [
     nextSteps:
       "Connect the demo form to a real order workflow if the project is extended.",
     liveUrl: "https://cakebloom-demo.vercel.app/",
+    liveActionLabel: "Open Demo",
     sourceUrl: "https://github.com/yash160209/cakebloom-demo",
     visual: "cake",
-  },
-  {
-    slug: "sun-electronics",
-    name: "Sun Electronics",
-    category: "Electronics business website",
-    status: "Demo Ready",
-    description:
-      "A website for a local electronics shop, bringing product discovery, store information, and customer contact into one place.",
-    overview:
-      "Sun Electronics presents a local shop through a product-catalogue interface, practical store details, and direct enquiry options. Its product data is connected to Supabase.",
-    technologies: ["Next.js", "React", "TypeScript", "Supabase"],
-    completed: [
-      "Product-catalogue interface with product search",
-      "Store location, hours, and shop information",
-      "Direct phone, email, and WhatsApp enquiry links",
-    ],
-    planned: [],
-    challenge:
-      "Making product discovery and shop enquiries straightforward while keeping essential local business information easy to find.",
-    nextSteps:
-      "The catalogue displays published product data when available; visitors can contact the shop to confirm current products and prices.",
-    sourceLabel: "GitHub Repository",
-    cardSourceLabel: "GitHub Source",
-    previewImage: {
-      src: "/projects/sun-electronics-preview.png",
-      alt: "Sun Electronics homepage showing the electronics shop's product-focused design and contact options",
-      width: 1917,
-      height: 918,
-    },
-    liveUrl: "https://sun-electronics.vercel.app/",
-    sourceUrl: "https://github.com/yash160209/sun-electronics",
-    visual: "sun",
   },
   {
     slug: "techfair-2027",
     name: "TechFair 2027",
     category: "Technical festival website",
     role: "Solo Developer",
-    status: "In Progress",
+    status: "In Development",
     description:
       "An independent technical-festival website in development, exploring electronics-themed interactive experiences.",
     overview:

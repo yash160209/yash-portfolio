@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import styles from "./site-nav.module.css";
 
 const links = [
   ["Home", "#home"],
@@ -28,23 +29,21 @@ export function SiteNav() {
   }, [menuOpen]);
 
   return (
-    <header className="site-header">
-      <nav className="nav-shell" aria-label="Main navigation">
+    <header className={styles.header}>
+      <nav className={styles.navShell} aria-label="Main navigation">
         <Link
-          className="brand"
+          className={styles.brand}
           href="/"
           aria-label="Yash Developer home"
           onClick={() => setMenuOpen(false)}
         >
-          <span className="brand-mark" aria-hidden="true">
-            y.
-          </span>
+          <span className={styles.brandMark} aria-hidden="true">y.</span>
           <span>
-            yash<span className="brand-muted">.dev</span>
+            yash<span className={styles.brandMuted}>.dev</span>
           </span>
         </Link>
         <button
-          className="menu-toggle"
+          className={styles.menuToggle}
           type="button"
           aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
           aria-expanded={menuOpen}
@@ -55,11 +54,12 @@ export function SiteNav() {
           <span />
         </button>
         <div
-          className={`nav-links${menuOpen ? " is-open" : ""}`}
+          className={`${styles.navLinks}${menuOpen ? ` ${styles.open}` : ""}`}
           id="primary-navigation"
         >
           {links.map(([label, href]) => (
             <Link
+              className={styles.navLink}
               href={pathname === "/" ? href : `/${href}`}
               key={href}
               onClick={() => setMenuOpen(false)}
@@ -68,7 +68,7 @@ export function SiteNav() {
             </Link>
           ))}
           <Link
-            className="nav-cta"
+            className={styles.navCta}
             href={pathname === "/" ? "#contact" : "/#contact"}
             onClick={() => setMenuOpen(false)}
           >
