@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Script from "next/script";
+import { TerminalIntro } from "@/components/terminal-intro";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,8 +16,20 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang="en" suppressHydrationWarning>
+      <body>
+        <TerminalIntro />
+        {children}
+        <Script id="terminal-intro-session" strategy="beforeInteractive">
+          {`try {
+  if (sessionStorage.getItem("yash-portfolio-terminal-intro") === "complete") {
+    document.documentElement.dataset.terminalIntroSeen = "true";
+  }
+} catch (error) {
+  console.warn("Could not check the terminal intro session.", error);
+}`}
+        </Script>
+      </body>
     </html>
   );
 }
