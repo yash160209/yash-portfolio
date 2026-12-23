@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Yash Makwana builds digital experiences across software, web development, electronics, and practical technology projects.",
   alternates: {
-    canonical: "https://yash-portfolio-one-phi.vercel.app/",
+    canonical: "https://yash-portfolio-one-phi.vercel.app",
   },
   openGraph: {
     title: "Yash Makwana | Creative Technologist & Developer",
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
         url: "https://yash-portfolio-one-phi.vercel.app/og-image.png",
         width: 1200,
         height: 630,
-        alt: "Yash Makwana — Creative Technologist & Developer",
+        alt: "Yash Makwana - Creative Technologist & Developer",
       },
     ],
   },
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     images: [
       {
         url: "https://yash-portfolio-one-phi.vercel.app/og-image.png",
-        alt: "Yash Makwana — Creative Technologist & Developer",
+        alt: "Yash Makwana - Creative Technologist & Developer",
       },
     ],
   },
